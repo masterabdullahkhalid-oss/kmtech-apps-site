@@ -4,7 +4,7 @@ Central reference for KM Tech apps using AdMob.
 
 - Publisher: `pub-5271734720825303`
 - Inventory: [`apps.csv`](apps.csv)
-- Last consolidated: 2026-11-30
+- Last consolidated: 2026-12-01
 
 Each CSV row is one AdMob app. If a format has multiple registered units, the IDs in that cell are separated by semicolons. The inventory contains public app and ad-unit identifiers only; it does not contain account credentials or secrets.
 

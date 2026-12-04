@@ -1,4 +1,15 @@
 {
+ "spacetidy": {
+  "tagline": "Clean junk, caches and duplicates — reclaim your storage",
+  "short": "Find app leftovers, caches and duplicates to free up space.",
+  "pitch": "SpaceTidy scans your phone for app caches, leftover files from uninstalled apps, duplicates and system clutter, then helps you clear them safely — so you get real storage back without guesswork.",
+  "features": [
+   "AppCleaner, CorpseFinder & SystemCleaner tools",
+   "Find and remove duplicate files",
+   "Storage analyzer with clear breakdowns",
+   "You review and confirm every deletion"
+  ]
+ },
  "talkkeep-call-recorder": {
   "tagline": "Record every call — including WhatsApp & all social media calls",
   "short": "Automatic, crystal-clear call recording you can trust.",

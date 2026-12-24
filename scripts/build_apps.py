@@ -28,11 +28,11 @@ def write(p, s):
     print('wrote', p)
 
 
-def page(path, title, desc, body, up='../', extra='', schema=None):
+def page(path, title, desc, body, up='../', extra='', schema=None, lang='en'):
     url = BASE + path.replace('index.html', '')
     ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n' if schema else ''
     write(path, f'''<!doctype html>
-<html lang="en"><head>
+<html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#060910">
@@ -41,7 +41,7 @@ def page(path, title, desc, body, up='../', extra='', schema=None):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="{up}style.css?v=6">{extra}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="{up}style.css?v=7">{extra}
 {ld}</head><body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="{up}index.html"><span class="logo-mark">KM</span><span><b>Khalid Mustafa Tech</b></span></a>
@@ -51,7 +51,7 @@ def page(path, title, desc, body, up='../', extra='', schema=None):
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-  <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
+  <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}guides/index.html">How-to guides</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
   <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
 </div></footer>
 </body></html>
@@ -263,7 +263,7 @@ write('index.html', s)
 for f in glob.glob('*.html') + glob.glob('detail/*.html') + glob.glob('best/*.html') + glob.glob('privacy/*.html'):
     s = read(f)
     t = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix_schema, s, flags=re.S) if '&amp;' in s or f == 'index.html' else s
-    t = t.replace('&amp;amp;', '&amp;').replace('style.css?v=5', 'style.css?v=6')
+    t = t.replace('&amp;amp;', '&amp;').replace('style.css?v=6', 'style.css?v=7')
     write(f, t)
 
 css = read('style.css')
@@ -278,9 +278,52 @@ if '.filters' not in css:
 '''
     write('style.css', css)
 
+# ---- how-to guides: slug, tool link, button, English, Roman Urdu (title, description, intro, steps, notes) ----
+GUIDES = [
+ ('image-to-pdf', '../apps/image-to-pdf.html', ('Open Image to PDF', 'Image to PDF kholein'),
+  ('How to turn photos into one PDF', 'Combine photos and scans into a single PDF in your browser, free and without uploading them.', 'You can do this in your browser on a phone or computer. The pictures stay on your device.',
+   ['Open the Image to PDF web app.', 'Tap “Choose pictures” and select your photos. JPG, PNG and WebP work.', 'Choose the page size, margin and quality.', 'Type a file name, then tap “Make PDF”.'],
+   ['For documents, take the photo in good light with the page flat.', 'Choose “Small file” if the PDF must be sent by email.']),
+  ('Tasveeron se ek PDF kaise banayein', 'Photos aur scans ko browser mein ek PDF banayein, muft aur upload kiye baghair.', 'Yeh kaam phone ya computer ke browser mein ho jata hai. Tasveerein aap ke device par hi rehti hain.',
+   ['Image to PDF web app kholein.', '“Choose pictures” dabayein aur apni tasveerein chunein. JPG, PNG aur WebP chalti hain.', 'Page size, margin aur quality chunein.', 'File ka naam likhein, phir “Make PDF” dabayein.'],
+   ['Document ki photo achi roshni mein aur page seedha rakh kar lein.', 'Email karni ho to “Small file” chunein.'])),
+ ('wifi-qr-code', '../apps/qr.html', ('Open the QR code maker', 'QR code maker kholein'),
+  ('How to make a QR code for your Wi-Fi', 'Make a Wi-Fi QR code so guests can join your network without typing the password.', 'Guests scan the code and join your Wi-Fi without typing the password.',
+   ['Open the QR code maker and choose “Wi-Fi network”.', 'Type the network name exactly as it appears on your phone, including capital letters.', 'Type the password. Leave it blank for an open network.', 'Tap “Save as PNG”, then print the code or share it.', 'Test it: open the camera on another phone, point it at the code and tap the message to join.'],
+   ['Anyone who scans the code can read the password. Use a guest network if your router has one.', 'If you change the password, make a new code.']),
+  ('Wi-Fi ka QR code kaise banayein', 'Wi-Fi ka QR code banayein taake mehman password likhe baghair connect ho jayein.', 'Mehman code scan kar ke password likhe baghair Wi-Fi se connect ho jate hain.',
+   ['QR code maker kholein aur “Wi-Fi network” chunein.', 'Network ka naam bilkul waisa likhein jaisa phone par nazar aata hai, bare aur chote huroof samait.', 'Password likhein. Open network ho to khali chhor dein.', '“Save as PNG” dabayein, phir code print ya share karein.', 'Test karein: doosre phone ka camera code par rakhein aur connect hone wala message dabayein.'],
+   ['Jo bhi code scan kare woh password parh sakta hai. Router mein guest network ho to woh use karein.', 'Password badlein to naya code banayein.'])),
+ ('save-whatsapp-status', '../detail/status-saver.html', ('See the status saver app', 'Status saver app dekhein'),
+  ('How to save a WhatsApp status on Android', 'Save a photo or video status you have already viewed to your Android phone.', 'WhatsApp keeps a status on your phone for a short time after you view it. A status saver app copies it to your gallery.',
+   ['Open WhatsApp and view the status fully.', 'Open the status saver app.', 'If Android asks, allow access to the WhatsApp status folder.', 'Choose the photo or video and tap save.', 'Find it in your gallery.'],
+   ['Ask the person before you share or repost their status.', 'If a status is missing, view it again in WhatsApp and refresh the app.', 'This app is not made by or connected with WhatsApp.']),
+  ('Android par WhatsApp status kaise save karein', 'Jo photo ya video status aap dekh chuke hain usay Android phone mein save karein.', 'Status dekhne ke baad WhatsApp usay thori der phone mein rakhta hai. Status saver app usay gallery mein copy karti hai.',
+   ['WhatsApp kholein aur status poora dekhein.', 'Status saver app kholein.', 'Android pooche to WhatsApp status folder ki ijazat dein.', 'Photo ya video chunein aur save dabayein.', 'Gallery mein dekh lein.'],
+   ['Kisi ka status aage bhejne se pehle us se ijazat lein.', 'Status nazar na aaye to WhatsApp mein dobara dekhein aur app refresh karein.', 'Yeh app WhatsApp ne nahi banayi aur us se koi taluq nahi.'])),
+]
+cardrow = {'en': '', 'ur': ''}
+for slug, link, btn, en, ur in GUIDES:
+    for lang, (title, desc, intro, steps, notes), b in (('en', en, btn[0]), ('ur', ur, btn[1])):
+        path = f'guides/{slug}{"-urdu" if lang == "ur" else ""}.html'
+        other = f'{slug}.html' if lang == 'ur' else f'{slug}-urdu.html'
+        code = 'ur-Latn' if lang == 'ur' else 'en'
+        alt = f'\n<link rel="alternate" hreflang="en" href="{BASE}guides/{slug}.html"><link rel="alternate" hreflang="ur-Latn" href="{BASE}guides/{slug}-urdu.html">'
+        page(path, title, desc, f"""<article class="policy"><p><a href="index.html">&larr; {'Tamam guides' if lang == 'ur' else 'All guides'}</a> &middot; <a href="{other}" hreflang="{'en' if lang == 'ur' else 'ur-Latn'}">{'English' if lang == 'ur' else 'Roman Urdu'}</a></p>
+<h1>{E(title)}</h1><p>{E(intro)}</p>
+<h2>{'Tareeqa' if lang == 'ur' else 'Steps'}</h2><ol>{''.join(f'<li>{E(x)}</li>' for x in steps)}</ol>
+<p><a class="btn" href="{link}">{E(b)}</a></p>
+<h2>{'Yaad rakhein' if lang == 'ur' else 'Good to know'}</h2><ul>{''.join(f'<li>{E(x)}</li>' for x in notes)}</ul></article>""", extra=alt, lang=code)
+        cardrow[lang] += f'<li><a href="{path[7:]}">{E(title)}</a></li>'
+page('guides/index.html', 'How-to guides – Khalid Mustafa Tech', 'Short guides in English and Roman Urdu: photos to PDF, Wi-Fi QR codes and saving a WhatsApp status.', f"""<article class="policy"><h1>How-to guides</h1><h2>English</h2><ul>{cardrow['en']}</ul><h2 lang="ur-Latn">Roman Urdu</h2><ul lang="ur-Latn">{cardrow['ur']}</ul></article>""")
+s = read('index.html')
+if 'guides/index.html' not in s:
+    s = s.replace('<p><a href="apps/index.html">Web apps</a> &middot;', '<p><a href="apps/index.html">Web apps</a> &middot; <a href="guides/index.html">How-to guides</a> &middot;', 1)
+    write('index.html', s)
+
 # ---- sitemap ----
 sm = read('sitemap.xml')
-for p in ['apps/'] + [f'apps/{a[0]}.html' for a in APPS] + ['terms.html', 'privacy/', 'privacy/web-apps.html']:
+for p in ['apps/'] + [f'apps/{a[0]}.html' for a in APPS] + ['terms.html', 'privacy/', 'privacy/web-apps.html', 'guides/'] + [f'guides/{g[0]}{x}.html' for g in GUIDES for x in ('', '-urdu')]:
     if f'<loc>{BASE}{p}</loc>' not in sm:
         sm = sm.replace('</urlset>', f'  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n</urlset>')
 write('sitemap.xml', sm)

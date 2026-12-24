@@ -136,3 +136,8 @@ html.js .reveal.in{opacity:1;transform:none}
 .filters .btn{min-height:44px;font-family:inherit}
 .filters [aria-pressed=true]{border-color:var(--cyan);color:var(--cyan)}
 .card[hidden],.featured[hidden],.sec[hidden]{display:none}
+
+/* app screenshots */
+.app-shots{scrollbar-color:#3a4560 transparent;scrollbar-width:thin;display:flex;gap:14px;overflow-x:auto;padding:4px 0 12px;scroll-snap-type:x proximity}
+.app-shots img{flex:0 0 auto;width:220px;height:auto;border-radius:14px;border:1px solid var(--border);scroll-snap-align:start}
+.policy a.btn{color:#fff;text-decoration:none}

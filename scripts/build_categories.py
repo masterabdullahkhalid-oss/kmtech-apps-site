@@ -48,10 +48,10 @@ def parse_apps():
 CATS = {
  "call-recorder-apps": {
    "title": "Best Call Recorder Apps for Android",
-   "intro": "Looking for a reliable call recorder for Android? These apps by Khalid Mustafa Tech let you record phone calls automatically and keep them organised on your device. Below is our call recording app — free on Google Play.",
+   "intro": "Looking for a reliable call recorder for Android? These apps by Khalid Mustafa Tech can record phone calls on supported phones and keep them organised on your device. Below is our call recording app — free on Google Play.",
    "members": ["talkkeep-call-recorder"],
    "faq": [("What is the best call recorder app for Android?",
-            "All Call Recorder records your phone and app calls automatically in clear quality and keeps them in a tidy, searchable library — a great free option on Google Play."),
+            "All Call Recorder can record phone and app calls automatically on supported phones and keeps them in a searchable library. Results depend on your phone model and Android version."),
            ("Is there a free call recorder?",
             "Yes. All Call Recorder is free to download on Google Play.")],
  },

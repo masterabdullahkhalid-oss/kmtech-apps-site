@@ -11,13 +11,13 @@
   ]
  },
  "talkkeep-call-recorder": {
-  "tagline": "Record every call — including WhatsApp & all social media calls",
+  "tagline": "Record phone and app calls, where your phone allows it",
   "short": "Automatic, crystal-clear call recording you can trust.",
-  "pitch": "Never lose an important conversation again. All Call Recorder automatically captures your regular phone calls and internet calls — WhatsApp, Messenger and more — in clear quality, then keeps them neatly organized so you can play, save or share any call in seconds.",
+  "pitch": "All Call Recorder records phone calls and internet calls and keeps them organized so you can play, save or share them. What it can record depends on your phone model and Android version. Some phones block call audio or record only your side. Call recording laws differ by place, so get consent where it is required.",
   "features": [
-   "Records normal calls AND WhatsApp & social app calls",
-   "Fully automatic — set it once and forget",
-   "Crystal-clear audio in a tidy, searchable library",
+   "Records phone calls and internet calls on supported phones",
+   "Automatic recording after a one-time setup",
+   "Recordings kept in a tidy, searchable library",
    "Play, share or back up any recording instantly"
   ]
  },

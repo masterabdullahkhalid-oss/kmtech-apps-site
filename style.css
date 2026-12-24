@@ -109,7 +109,7 @@ ul.feat li::before{content:"";position:absolute;left:0;top:3px;width:18px;height
 .policy{background:var(--surface-solid);border:1px solid var(--border);border-radius:20px;padding:30px;margin:36px 0;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .policy h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(24px,4vw,32px);margin:0 0 12px}
 .policy h2{font-size:19px;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--border)}
-.policy p,.policy li{color:#dfe6f2}
+.policy p,.policy li{color:#dfe6f2;overflow-wrap:anywhere}
 .policy ul{margin:10px 0;padding-left:22px}
 .policy code{background:var(--code-bg);padding:2px 6px;border-radius:6px;font-size:.9em}
 .policy a{color:var(--cyan)}

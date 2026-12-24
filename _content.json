@@ -284,11 +284,11 @@
  "keeplock": {
   "tagline": "Lock your apps — fingerprint, PIN & privacy",
   "short": "Protect any app with biometrics, catch intruders & hide notifications.",
-  "pitch": "A powerful, privacy-first app lock. Secure any app with your fingerprint, PIN, pattern or password, catch snoopers with intruder selfies, hide notifications of locked apps, auto-relax on trusted Wi-Fi, and stop uninstalls — all processed on your device with no ads and no tracking.",
+  "pitch": "A powerful, privacy-first app lock. Secure any app with your fingerprint, PIN, pattern or password, catch snoopers with intruder selfies, hide notifications of locked apps, auto-relax on trusted Wi-Fi, and stop uninstalls — with your lock settings, photos and hidden notifications kept on your device. Free with ads.",
   "features": [
    "Fingerprint, PIN, pattern & password lock",
    "Intruder selfie + hide locked-app notifications",
-   "Trusted Wi-Fi, anti-uninstall — 100% on-device"
+   "Trusted Wi-Fi, anti-uninstall — your lock data stays on your phone"
   ]
  },
  "fruit-match-puzzle": {

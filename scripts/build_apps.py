@@ -51,7 +51,7 @@ def page(path, title, desc, body, up='../', extra='', schema=None, lang='en'):
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-  <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}guides/index.html">How-to guides</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
+  <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}guides/index.html">How-to guides</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{up}credits.html">Open-source credits</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
   <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
 </div></footer>
 </body></html>
@@ -321,9 +321,35 @@ if 'guides/index.html' not in s:
     s = s.replace('<p><a href="apps/index.html">Web apps</a> &middot;', '<p><a href="apps/index.html">Web apps</a> &middot; <a href="guides/index.html">How-to guides</a> &middot;', 1)
     write('index.html', s)
 
+# ---- open-source credits ----
+CREDITS = [
+ ('AllDocs – PDF & File Toolkit', 'ImageToolbox', 'https://github.com/T8RIN/ImageToolbox', 'Copyright (c) 2026 T8RIN (Malik Mukhametzyanov)', 'Apache'),
+ ('Barcode Scanner', 'ZXing', 'https://github.com/zxing/zxing', 'Copyright ZXing authors', 'Apache'),
+ ('Brick Blast', 'BrickBreaker', 'https://github.com/gigacycle/BrickBreaker', 'Copyright (c) 2019-2024 Younes Jafari', 'MIT'),
+ ('Fruit Match Puzzle', 'juicy-match', 'https://github.com/nativegamestudio/juicy-match', 'Copyright (c) 2022 NatyGames', 'MIT'),
+ ('KeepLock', 'AppLock and AppLock-Revived', 'https://github.com/riyadmondol2006/AppLock-Revived', 'Copyright (c) 2023-2025 Pranav Purwar; Copyright (c) 2026 Riyad M', 'MIT'),
+ ('Keyloom Keyboard', 'AnySoftKeyboard', 'https://github.com/AnySoftKeyboard/AnySoftKeyboard', 'Copyright 2009 Menny Even-Danan', 'Apache'),
+ ('Screen Recorder Pro X', 'RecorderX', 'https://github.com/snap24/RecorderX', 'Copyright 2026 Chinmai H B', 'Apache'),
+ ('TetraDrop – Blockwave', 'Falling-block game by fundroid', '', 'Copyright (c) 2021 fundroid', 'MIT')]
+MIT = """Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."""
+def credit(app, proj, url, holder, lic):
+    src = f'<a href="{url}">{E(proj)}</a>' if url else E(proj)
+    name = '<a href="#mit">MIT License</a>' if lic == 'MIT' else '<a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>'
+    return f'<li><strong>{E(app)}</strong> uses {src}. {E(holder)}. {name}.</li>'
+page('credits.html', 'Open-source credits – Khalid Mustafa Tech', 'The open-source projects used in Khalid Mustafa Tech apps, with their authors and licences.', f"""<article class="policy"><h1>Open-source credits</h1>
+<p>Some of our apps are built on open-source projects. We have changed the original code. We thank the authors, who do not endorse our apps.</p>
+<p>This list is not complete. Apps may also use other open-source libraries.</p>
+<h2>Projects</h2><ul>{''.join(credit(*c) for c in CREDITS)}</ul>
+<h2 id="mit">MIT License</h2>{''.join(f'<p>{E(x)}</p>' for x in MIT.split(chr(10) * 2))}
+<h2>Corrections</h2><p>If you are an author and something is missing or wrong, email <a href="mailto:{MAIL}">{MAIL}</a>.</p></article>""", up='')
+
 # ---- sitemap ----
 sm = read('sitemap.xml')
-for p in ['apps/'] + [f'apps/{a[0]}.html' for a in APPS] + ['terms.html', 'privacy/', 'privacy/web-apps.html', 'guides/'] + [f'guides/{g[0]}{x}.html' for g in GUIDES for x in ('', '-urdu')]:
+for p in ['apps/'] + [f'apps/{a[0]}.html' for a in APPS] + ['terms.html', 'credits.html', 'privacy/', 'privacy/web-apps.html', 'guides/'] + [f'guides/{g[0]}{x}.html' for g in GUIDES for x in ('', '-urdu')]:
     if f'<loc>{BASE}{p}</loc>' not in sm:
         sm = sm.replace('</urlset>', f'  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n</urlset>')
 write('sitemap.xml', sm)

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger – free in your browser</title><meta name="description" content="Track the money you give and get, person by person.">
+<link rel="canonical" href="https://masterabdullahkhalid-oss.github.io/kmtech-apps-site/apps/ledger.html"><meta name="theme-color" content="#060910">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="manifest" href="../manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Khalid Mustafa Tech">
+<meta property="og:title" content="Ledger – free in your browser"><meta property="og:description" content="Track the money you give and get, person by person.">
+<meta property="og:url" content="https://masterabdullahkhalid-oss.github.io/kmtech-apps-site/apps/ledger.html"><meta property="og:image" content="https://masterabdullahkhalid-oss.github.io/kmtech-apps-site/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css?v=6"><link rel="stylesheet" href="apps.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ledger", "description": "Track the money you give and get, person by person.", "url": "https://masterabdullahkhalid-oss.github.io/kmtech-apps-site/apps/ledger.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Khalid Mustafa Tech"}}</script>
+</head><body>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="logo-mark">KM</span><span><b>Khalid Mustafa Tech</b></span></a>
+  <nav><a href="../index.html">Android apps</a><a href="../apps/index.html">Web apps</a><a href="../about.html">About</a></nav>
+</div></header>
+<main class="wrap">
+<div class="tool-head"><img src="../assets/icons/ledger-x-360.png" alt="" width="68" height="68"><div><h1>Ledger</h1><p>Track the money you give and get, person by person.</p></div></div>
+<noscript><p class="tool">This app needs JavaScript. Turn it on in your browser settings and reload the page.</p></noscript>
+<section class="tool"><div class="totals"><div><span>You gave</span><b id="gave"></b></div><div><span>You got</span><b id="got"></b></div><div><span id="netLabel">You will receive</span><b id="net"></b></div></div>
+<form id="entry"><div class="row"><label class="field"><span>Type</span><select id="type"><option value="gave">I gave</option><option value="got">I got</option></select></label>
+<label class="field"><span>Name</span><input id="name" list="names" autocomplete="off" maxlength="80" required><datalist id="names"></datalist></label>
+<label class="field"><span>Amount</span><input id="amount" type="number" inputmode="decimal" min="0.01" step="0.01" required></label></div>
+<div class="row"><label class="field"><span>Date</span><input id="date" type="date"></label><label class="field"><span>Note (optional)</span><input id="note" maxlength="200" autocomplete="off"></label></div>
+<div class="actions"><button class="btn">Add entry</button></div></form><p class="status" id="status" role="status"></p></section>
+<section class="tool"><h2>Entries</h2><div class="row"><label class="field"><span>Show</span><select id="person"></select></label><label class="field"><span>Currency</span><select id="currency"><option>Rs</option><option>₹</option><option>$</option><option>€</option><option>£</option><option>AED</option><option>SAR</option></select></label></div>
+<div class="scroll" id="table"><table><thead><tr><th>Date</th><th>Name</th><th>Note</th><th class="num">You gave</th><th class="num">You got</th><th><span hidden>Delete</span></th></tr></thead><tbody id="rows"></tbody></table></div><p class="note" id="none">No entries yet. Add your first one above.</p></section>
+<section class="tool"><h2>Export and backup</h2><p class="note" style="margin:0 0 12px">Entries live only in this browser. Clearing its data deletes them, so save a backup now and then.</p>
+<div class="actions" style="margin-top:0"><button class="btn ghost" type="button" id="csv">Export for Excel (CSV)</button><button class="btn ghost" type="button" id="backup">Save backup</button></div>
+<label class="field" style="margin:16px 0 0"><span>Restore a backup</span><input type="file" id="restore" accept=".json,application/json"></label></section>
+<section class="about"><h2>Good to know</h2><ul><li>This is a personal record, not accounting or tax software.</li><li>Entries are not encrypted. Avoid using it on a shared computer.</li></ul>
+<p>Read the <a href="../privacy/web-apps.html">web apps privacy policy</a>.</p></section>
+<section class="tool"><h2>LedgerX 360</h2><p class="note" style="margin:0 0 14px">The Android version, on Google Play.</p><a class="btn ghost" href="../detail/ledger-x-360.html">See the Android app</a></section>
+<script src="common.js?v=1"></script><script src="ledger.js?v=1"></script>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <p><a href="../apps/index.html">Web apps</a> &middot; <a href="../privacy/index.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech">Google Play</a> &middot; <a href="mailto:masterabdullahkhalid@gmail.com">masterabdullahkhalid@gmail.com</a></p>
+  <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
+</div></footer>
+</body></html>

@@ -99,7 +99,7 @@ APPS = [
 <label class="field" style="margin-top:14px"><span>Search</span><input type="search" id="find"></label><ul class="list" id="list"></ul><p class="note" id="none"></p></div>
 <div><label class="field"><span>Note</span><textarea id="note" style="min-height:320px" placeholder="The first line becomes the title"></textarea></label>
 <div class="actions"><button class="btn ghost" type="button" id="txt" disabled>Save as text file</button><button class="btn danger" type="button" id="del" disabled>Delete note</button></div>''' + STATUS + '''</div></section>
-<section class="tool"><h2>Backup</h2><p class="note" style="margin:0 0 12px">Notes live only in this browser. Clearing its data deletes them, so save a backup now and then.</p>
+<section class="tool"><h2>Backup</h2><p class="note" style="margin:0 0 12px">Notes live only in this browser. Clearing its data deletes them. On iPhone, Safari can also remove them if you do not open this page for a while. Save a backup now and then.</p>
 <button class="btn ghost" type="button" id="backup">Save backup</button><label class="field" style="margin:16px 0 0"><span>Restore a backup</span><input type="file" id="restore" accept=".json,application/json"></label></section>''',
   ['Notes are not encrypted. Do not keep passwords here, or use this on a shared computer.']),
  ('ledger', 'Ledger', 'ledger-x-360', 'Track the money you give and get, person by person.', '''
@@ -111,7 +111,7 @@ APPS = [
 <div class="actions"><button class="btn">Add entry</button></div></form>''' + STATUS + '''</section>
 <section class="tool"><h2>Entries</h2><div class="row"><label class="field"><span>Show</span><select id="person"></select></label><label class="field"><span>Currency</span><select id="currency"><option>Rs</option><option>₹</option><option>$</option><option>€</option><option>£</option><option>AED</option><option>SAR</option></select></label></div>
 <div class="scroll" id="table"><table><thead><tr><th>Date</th><th>Name</th><th>Note</th><th class="num">You gave</th><th class="num">You got</th><th><span hidden>Delete</span></th></tr></thead><tbody id="rows"></tbody></table></div><p class="note" id="none">No entries yet. Add your first one above.</p></section>
-<section class="tool"><h2>Export and backup</h2><p class="note" style="margin:0 0 12px">Entries live only in this browser. Clearing its data deletes them, so save a backup now and then.</p>
+<section class="tool"><h2>Export and backup</h2><p class="note" style="margin:0 0 12px">Entries live only in this browser. Clearing its data deletes them. On iPhone, Safari can also remove them if you do not open this page for a while. Save a backup now and then.</p>
 <div class="actions" style="margin-top:0"><button class="btn ghost" type="button" id="csv">Export for Excel (CSV)</button><button class="btn ghost" type="button" id="backup">Save backup</button></div>
 <label class="field" style="margin:16px 0 0"><span>Restore a backup</span><input type="file" id="restore" accept=".json,application/json"></label></section>''',
   ['This is a personal record, not accounting or tax software.', 'Entries are not encrypted. Avoid using it on a shared computer.']),

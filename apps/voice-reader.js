@@ -1,6 +1,7 @@
 'use strict';
 const synth = window.speechSynthesis;
 let voices = [], parts = [], at = 0, run = 0, playing = false;
+let current = null, watch = 0;   // current keeps the utterance alive; browsers may drop it before it ends
 
 // Short pieces avoid the cut-off some browsers apply to long speech.
 function split(text) {
@@ -40,11 +41,24 @@ function speak(token) {
   const u = new SpeechSynthesisUtterance(parts[at]), v = voices.find(x => x.voiceURI === $('voice').value);
   if (v) { u.voice = v; u.lang = v.lang; }
   u.rate = +$('rate').value; u.pitch = +$('pitch').value;
-  u.onend = () => { if (token === run) { at++; speak(token); } };
-  u.onerror = e => { if (token === run && !['canceled', 'interrupted'].includes(e.error)) { halt(); setStatus('This voice could not read the text. Choose another voice and press Resume.', 'err'); } };
+  let settled = false, started = false, quiet = 0, waited = 0;
+  const next = () => { if (settled || token !== run) return; settled = true; clearInterval(watch); at++; speak(token); };
+  const fail = () => { if (settled || token !== run) return; settled = true; halt(); setStatus('This voice could not read the text. Choose another voice and press Resume.', 'err'); };
+  u.onstart = () => { started = true; };
+  u.onend = next;
+  u.onerror = e => { if (!['canceled', 'interrupted'].includes(e.error)) fail(); };
+  current = u;
   synth.speak(u);
+  // Some phones never report the end of a part, or accept a voice and stay silent.
+  clearInterval(watch);
+  watch = setInterval(() => {
+    if (settled || token !== run) return;
+    if (synth.speaking || synth.pending) quiet = 0; else quiet++;
+    if (started && quiet >= 3) return next();
+    if (!started && (quiet >= 6 || ++waited >= 30)) fail();
+  }, 500);
 }
-function halt() { run++; playing = false; synth.cancel(); buttons(); }
+function halt() { run++; playing = false; clearInterval(watch); current = null; synth.cancel(); buttons(); }
 function reset() { halt(); parts = []; at = 0; $('reading').hidden = true; $('text').hidden = false; buttons(); }
 
 $('play').onclick = () => {

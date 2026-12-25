@@ -156,7 +156,7 @@ for slug, name, app, desc, body, notes in APPS:
 <section class="about"><h2>Good to know</h2><ul>{''.join(f'<li>{E(n)}</li>' for n in notes)}</ul>
 <p>Read the <a href="../privacy/web-apps.html">web apps privacy policy</a>.</p></section>
 <section class="tool"><h2>{E(names[app])}</h2><p class="note" style="margin:0 0 14px">The Android version, {where}.</p><a class="btn ghost" href="../detail/{app}.html">See the Android app</a></section>
-<script src="common.js?v=1"></script><script src="{slug}.js?v=1"></script>''', extra='<link rel="stylesheet" href="apps.css?v=1">', schema=schema)
+<script src="common.js?v=1"></script><script src="{slug}.js?v={2 if slug == 'voice-reader' else 1}"></script>''', extra='<link rel="stylesheet" href="apps.css?v=1">', schema=schema)
 
 
 def cards(prefix):

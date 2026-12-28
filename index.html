@@ -48,6 +48,14 @@
 </div></header>
 <main class="wrap">
 <section class="hero">
+  <div class="km" id="km">
+    <div class="km-orbit" id="kmBack" aria-hidden="true"></div>
+    <button class="km-tile" id="kmTile" type="button" aria-label="KM Tech logo. Press for a surprise.">
+      <span class="km-face"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="kmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d2ff"/></linearGradient><linearGradient id="kmB" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#4df0ff"/></linearGradient><linearGradient id="kmD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dbe8ff"/><stop offset="1" stop-color="#6a8dff"/></linearGradient><linearGradient id="kmE" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4df0ff"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="kmF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe9ff"/><stop offset="1" stop-color="#5b5bff"/></linearGradient><linearGradient id="kmH" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8ad1"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="kmI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8ad1"/><stop offset="1" stop-color="#8b3dff"/></linearGradient></defs>
+      <g transform="translate(2 4)"><polygon class="km-p" style="--i:0" points="36 50 55 50 55 140 36 140" fill="url(#kmA)"/><polygon class="km-p" style="--i:1" points="59 96 95 50 118 50 77 102" fill="url(#kmB)"/><polygon class="km-p" style="--i:2" points="69 100 82 87 120 140 97 140" fill="url(#kmD)"/><polygon class="km-p" style="--i:3" points="127 50 146 63 146 140 127 140" fill="url(#kmE)"/><polygon class="km-p" style="--i:4" points="127 50 146 50 173 100 164 126" fill="url(#kmF)"/><polygon class="km-p" style="--i:5" points="200 50 181 50 155 100 164 126" fill="url(#kmH)"/><polygon class="km-p" style="--i:6" points="200 50 200 140 181 140 181 63" fill="url(#kmI)"/><path class="km-line" pathLength="1" d="M36 156h164" stroke="url(#kmB)" stroke-width="2.5" fill="none"/><text class="km-t" style="--i:0" x="56" y="190" text-anchor="middle">T</text><text class="km-t" style="--i:1" x="98" y="190" text-anchor="middle">E</text><text class="km-t" style="--i:2" x="140" y="190" text-anchor="middle">C</text><text class="km-t" style="--i:3" x="183" y="190" text-anchor="middle">H</text></g></svg></span>
+    </button>
+    <p class="km-word" aria-label="Khalid Mustafa Tech"><span aria-hidden="true"><span class="km-w"><i style="--i:0">K</i><i style="--i:1">h</i><i style="--i:2">a</i><i style="--i:3">l</i><i style="--i:4">i</i><i style="--i:5">d</i></span> <span class="km-w"><i style="--i:7">M</i><i style="--i:8">u</i><i style="--i:9">s</i><i style="--i:10">t</i><i style="--i:11">a</i><i style="--i:12">f</i><i style="--i:13">a</i></span> <span class="km-w"><i style="--i:15">T</i><i style="--i:16">e</i><i style="--i:17">c</i><i style="--i:18">h</i></span></span></p>
+  </div>
   <div class="hero-img-wrap reveal"><img class="hero-img" src="assets/hero.jpg" alt="Small Ideas, Big Impact — Khalid Mustafa Tech" width="520" height="520" fetchpriority="high"></div>
   <style>
   .hero .grad{background:linear-gradient(90deg,#22d3ee,#7c3aed 45%,#f472b6,#22d3ee);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 7s linear infinite}
@@ -67,6 +75,37 @@
   .hero .stat b{background:linear-gradient(135deg,#fff,#9fc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
   @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.hero *{animation:none!important}}
+  .km{position:relative;height:336px;max-width:540px;margin:0 auto 24px;perspective:1000px}
+  .km::before{content:"";position:absolute;left:50%;top:122px;width:270px;height:270px;margin:-135px;border-radius:50%;background:conic-gradient(#22d3ee,#7c3aed,#f472b6,#2563eb,#22d3ee);filter:blur(46px);opacity:.55;animation:kmTurn 9s linear infinite}
+  .km-orbit{position:absolute;inset:0}
+  .km-orbit img{position:absolute;left:50%;top:122px;width:46px;height:46px;margin:-23px;will-change:transform}
+  @property --kmr{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .km-tile{position:absolute;left:50%;top:122px;width:200px;height:200px;margin:-100px;padding:3px;border:0;border-radius:52px;cursor:pointer;z-index:50;background:conic-gradient(from var(--kmr),#22d3ee,#2563eb 20%,#0b1230 32%,#7c3aed 50%,#f472b6 64%,#0b1230 78%,#22d3ee);box-shadow:0 24px 60px rgba(37,99,235,.5),0 0 34px rgba(124,58,237,.45);animation:kmIn .9s cubic-bezier(.2,1.4,.4,1) both,kmEdge 5s linear infinite;-webkit-tap-highlight-color:transparent}
+  .km-face{position:relative;display:block;height:100%;border-radius:49px;overflow:hidden;background:radial-gradient(120% 90% at 20% 0,#25357e 0,#101838 45%,#070b1c 100%);transition:transform .18s ease-out}
+  .km-face::before{content:"";position:absolute;inset:0 0 52% 0;border-radius:49px 49px 60% 60%/49px 49px 26px 26px;background:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,.02))}
+  .km-face::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:kmShine 4.6s 2.4s ease-in-out infinite}
+  .km-face svg{position:relative;display:block;width:100%;height:100%}
+  .km-tile:focus-visible{outline:3px solid var(--cyan);outline-offset:5px}
+  .km-tile.spin{animation:kmFlip .9s cubic-bezier(.3,.7,.2,1),kmEdge 1s linear infinite}
+  .km-p{animation:kmFold .6s calc(.45s + var(--i)*110ms) cubic-bezier(.2,1.3,.4,1) both;transform-box:fill-box;transform-origin:50% 0}
+  .km-line{stroke-dasharray:1;animation:kmDraw .7s 1.35s ease-out both}
+  .km-t{font:700 36px "Space Grotesk","Segoe UI",sans-serif;fill:#fff;animation:kmPop .5s calc(1.55s + var(--i)*110ms) cubic-bezier(.2,1.5,.4,1) both,kmGlow 4.4s calc(2.6s + var(--i)*170ms) ease-in-out infinite}
+  .km-w{display:inline-block;white-space:nowrap}
+  .km .km-word{position:absolute;left:0;right:0;bottom:0;margin:0!important;max-width:none!important;font:700 clamp(23px,8.3vw,44px)/1.2 "Space Grotesk",sans-serif;letter-spacing:.5px}
+  .km-word i{display:inline-block;font-style:normal;background:linear-gradient(90deg,#fff 0 35%,#22d3ee 48%,#f472b6 56%,#fff 68%) 100% 0/420% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kmUp .6s calc(1.9s + var(--i)*40ms) cubic-bezier(.2,1.4,.4,1) both,kmWave 5s calc(3s + var(--i)*70ms) ease-in-out infinite}
+  .km-spark{position:absolute;left:50%;top:122px;width:9px;height:9px;margin:-4px;border-radius:50%;z-index:60;pointer-events:none}
+  @keyframes kmTurn{to{transform:rotate(1turn)}}
+  @keyframes kmIn{from{opacity:0;transform:scale(.3) rotateY(-120deg)}to{opacity:1;transform:none}}
+  @keyframes kmFlip{to{transform:rotateY(360deg)}}
+  @keyframes kmDraw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+  @keyframes kmShine{0%{left:-60%}50%,100%{left:130%}}
+  @keyframes kmEdge{to{--kmr:360deg}}
+  @keyframes kmFold{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:none}}
+  @keyframes kmPop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes kmGlow{0%,60%,100%{fill:#fff}25%{fill:#4df0ff}}
+  @keyframes kmUp{from{opacity:0;transform:translateY(26px) scale(.6)}to{opacity:1;transform:none}}
+  @keyframes kmWave{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+  @media(prefers-reduced-motion:reduce){.km *,.km::before,.km *::before,.km *::after{animation:none!important}}
   </style>
   <h1>Small Ideas, <span class="grad">Big Impact</span></h1>
   <p>Useful, privacy-respecting Android apps by <strong>Khalid Mustafa Tech</strong>. Install them from Google Play, or use the web versions right now.</p>
@@ -88,7 +127,39 @@
   if(!('IntersectionObserver'in window)){s.forEach(function(e){e.textContent=e.dataset.count});return;}
   var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}})},{threshold:.5});
   s.forEach(function(e){io.observe(e);});})();
-  </script></section><section class="sec appsearch"><div class="box">
+  </script>
+  <script>
+  // KM Tech logo: real app icons circle the logo, the tile follows the pointer, a press throws sparks.
+  (function(){var km=document.getElementById('km'),tile=document.getElementById('kmTile'),svg=tile.querySelector('.km-face'),box=document.getElementById('kmBack');
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,names=['vidgrab','image-to-pdf','water-sort','screen-recorder-pro-x','barcode-scanner','ledger-x-360','voice-reader-ai','keeplock'],icons=[],on=true,raf=0,last=0,a=0,boost=0;
+  names.forEach(function(n){var i=new Image();i.src='assets/icons/'+n+'.png';i.alt='';i.width=i.height=46;box.appendChild(i);icons.push(i);});
+  function place(){var R=Math.min(km.clientWidth/2-24,232);
+    icons.forEach(function(el,i){var t=a+i*2*Math.PI/icons.length,d=(Math.sin(t)+1)/2;
+      el.style.transform='translate('+(Math.cos(t)*R).toFixed(1)+'px,'+(34+Math.sin(t)*78+Math.cos(t)*18).toFixed(1)+'px) scale('+(.55+d*.5).toFixed(3)+')';
+      el.style.opacity=(.45+d*.55).toFixed(2);el.style.zIndex=d>.5?55:1;});}
+  function tick(now){raf=0;var dt=Math.min(50,now-last);last=now;a+=dt*(.00042+boost);boost*=.96;place();if(on)raf=requestAnimationFrame(tick);}
+  function play(v){on=v;if(on&&!raf){last=performance.now();raf=requestAnimationFrame(tick);}}
+  place();addEventListener('resize',place);
+  if(still)return;
+  play(true);
+  if('IntersectionObserver'in window)new IntersectionObserver(function(e){play(e[0].isIntersecting);}).observe(km);
+  km.addEventListener('pointermove',function(e){var r=km.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;svg.style.transform='rotateY('+(x*38).toFixed(1)+'deg) rotateX('+(-y*30).toFixed(1)+'deg)';});
+  km.addEventListener('pointerleave',function(){svg.style.transform='';});
+  tile.addEventListener('click',function(){boost=.009;tile.classList.remove('spin');void tile.offsetWidth;tile.classList.add('spin');
+    for(var i=0;i<26;i++){var s=document.createElement('span'),t=Math.random()*6.283,d=90+Math.random()*110;s.className='km-spark';s.style.background=['#22d3ee','#7c3aed','#f472b6','#fbbf24','#34d399'][i%5];km.appendChild(s);
+      s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(t)*d+'px,'+(Math.sin(t)*d*.8+30)+'px) scale(0)',opacity:0}],{duration:800+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=function(){this.effect.target.remove();};}});
+  })();
+  </script>
+  </section><section class="vg"><a class="vg-card" href="https://masterabdullahkhalid-oss.github.io/vidgrab/"><img src="assets/icons/vidgrab.png" alt="" width="72" height="72"><span><b>VidGrab Web</b><span>Save public TikTok videos, sound and photos in your browser. Free, no account.</span></span><span class="btn">Open</span></a>
+  <style>
+  .vg{margin:26px 0 6px}
+  .vg-card{position:relative;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:22px;color:var(--text);border:2px solid transparent;background:linear-gradient(100deg,#0d2230,#1b1230) padding-box,linear-gradient(100deg,#35e4e0,#7c3aed,#fb2f58,#35e4e0) 0 0/300% 100% border-box;animation:gradMove 8s linear infinite;transition:transform .2s}
+  .vg-card:hover{transform:translateY(-3px)}
+  .vg-card>span:nth-of-type(1){flex:1;min-width:0;color:var(--muted);line-height:1.5}
+  .vg-card b{display:block;font:700 21px/1.3 "Space Grotesk",sans-serif;color:var(--text)}
+  @media(max-width:480px){.vg-card{padding:16px;gap:13px}.vg-card img{width:56px;height:56px}.vg-card>span:nth-of-type(1){font-size:14px}}
+  @media(prefers-reduced-motion:reduce){.vg-card{animation:none}}
+  </style></section><section class="sec appsearch"><div class="box">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
   <input id="appSearch" type="search" placeholder="Search apps — recorder, downloader, game…" aria-label="Search apps">
 </div><div class="filters" role="group" aria-label="Filter apps"><button type="button" class="btn ghost" data-filter="" aria-pressed="true">All</button><button type="button" class="btn ghost" data-filter="video" aria-pressed="false">Video &amp; status</button><button type="button" class="btn ghost" data-filter="tools" aria-pressed="false">Tools</button><button type="button" class="btn ghost" data-filter="privacy" aria-pressed="false">Calls &amp; privacy</button><button type="button" class="btn ghost" data-filter="games" aria-pressed="false">Games</button></div><p class="empty" id="searchEmpty" hidden>No apps match your search. Try another word.</p></section>
@@ -101,7 +172,7 @@
         <p class="desc">Images to PDF, scan, OCR, merge, compress &amp; more.</p>
         <div class="card-actions"><a class="btn install" href="https://play.google.com/store/apps/details?id=km.tech.alldocs"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex:0 0 auto"><path d="M3.6 2.3 13.2 12 3.6 21.7a1 1 0 0 1-.6-.9V3.2a1 1 0 0 1 .6-.9Z" fill="#00d2ff"/><path d="M16.9 8.5 13.2 12l3.7 3.5 3.4-1.9c1-.6 1-2 0-2.6l-3.4-1.5Z" fill="#ffc400"/><path d="M3.6 2.3 13.2 12l3.7-3.5L6.2 2.2a1.2 1.2 0 0 0-2.6.1Z" fill="#00e07a"/><path d="M3.6 21.7 13.2 12l3.7 3.5L6.2 21.8a1.2 1.2 0 0 1-2.6-.1Z" fill="#ff4b63"/></svg><span>Install Now</span></a><a class="btn ghost" href="detail/image-to-pdf.html">Details</a></div>
       </div></div></div></section>
-<section class="sec" id="web-apps"><div class="sec-head"><span class="dot"></span><h2>Use in your browser</h2><span class="count">9</span></div><p style="color:var(--muted);margin:-8px 0 18px">Free web apps with nothing to install. Your files stay on your device.</p><div class="grid"><a class="card" href="apps/qr.html" style="color:inherit"><img class="icon" src="assets/icons/barcode-scanner.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>QR Code Maker &amp; Scanner</h3><p class="desc">Make a QR code for a link, Wi-Fi network or phone number, or read one from a photo.</p></div></a><a class="card" href="apps/image-to-pdf.html" style="color:inherit"><img class="icon" src="assets/icons/image-to-pdf.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Image to PDF</h3><p class="desc">Combine photos and scans into one PDF. Your pictures stay on your device.</p></div></a><a class="card" href="apps/voice-reader.html" style="color:inherit"><img class="icon" src="assets/icons/voice-reader-ai.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Voice Reader</h3><p class="desc">Listen to any text, with the sentence being read highlighted.</p></div></a><a class="card" href="apps/notes.html" style="color:inherit"><img class="icon" src="assets/icons/noteora-notes.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Notes</h3><p class="desc">Write notes that save as you type, without an account.</p></div></a><a class="card" href="apps/ledger.html" style="color:inherit"><img class="icon" src="assets/icons/ledger-x-360.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Ledger</h3><p class="desc">Track the money you give and get, person by person.</p></div></a><a class="card" href="apps/direct-chat.html" style="color:inherit"><img class="icon" src="assets/icons/eyecon-360.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Direct Chat Link</h3><p class="desc">Start a WhatsApp chat with a number you have not saved.</p></div></a><a class="card" href="apps/screen-recorder.html" style="color:inherit"><img class="icon" src="assets/icons/screen-recorder-pro-x.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Screen Recorder</h3><p class="desc">Record your computer screen with sound and your voice.</p></div></a><a class="card" href="apps/video-to-audio.html" style="color:inherit"><img class="icon" src="assets/icons/video-to-mp3.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Video to Audio</h3><p class="desc">Take the sound out of a video and trim it.</p></div></a><a class="card" href="apps/water-sort.html" style="color:inherit"><img class="icon" src="assets/icons/water-sort.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Water Sort</h3><p class="desc">Pour until every tube holds one colour. No ads and no timer.</p></div></a></div></section>
+<section class="sec" id="web-apps"><div class="sec-head"><span class="dot"></span><h2>Use in your browser</h2><span class="count">9</span></div><p style="color:var(--muted);margin:-8px 0 18px">Free web apps with nothing to install. Your files stay on your device.</p><div class="grid"><a class="card" href="apps/qr.html" style="color:inherit"><img class="icon" src="assets/icons/barcode-scanner.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>QR Code Maker &amp; Scanner</h3><p class="desc">Make a QR code for a link, Wi-Fi, phone number, email or contact card, or read one from a photo.</p></div></a><a class="card" href="apps/image-to-pdf.html" style="color:inherit"><img class="icon" src="assets/icons/image-to-pdf.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Image to PDF</h3><p class="desc">Combine photos and scans into one PDF. Your pictures stay on your device.</p></div></a><a class="card" href="apps/voice-reader.html" style="color:inherit"><img class="icon" src="assets/icons/voice-reader-ai.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Voice Reader</h3><p class="desc">Listen to any text, with the sentence being read highlighted.</p></div></a><a class="card" href="apps/notes.html" style="color:inherit"><img class="icon" src="assets/icons/noteora-notes.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Notes</h3><p class="desc">Write notes that save as you type, without an account.</p></div></a><a class="card" href="apps/ledger.html" style="color:inherit"><img class="icon" src="assets/icons/ledger-x-360.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Ledger</h3><p class="desc">Track the money you give and get, person by person.</p></div></a><a class="card" href="apps/direct-chat.html" style="color:inherit"><img class="icon" src="assets/icons/eyecon-360.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Direct Chat Link</h3><p class="desc">Start a WhatsApp chat with a number you have not saved.</p></div></a><a class="card" href="apps/screen-recorder.html" style="color:inherit"><img class="icon" src="assets/icons/screen-recorder-pro-x.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Screen Recorder</h3><p class="desc">Record your computer screen with sound and your voice.</p></div></a><a class="card" href="apps/video-to-audio.html" style="color:inherit"><img class="icon" src="assets/icons/video-to-mp3.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Video to Audio</h3><p class="desc">Take the sound out of a video and trim it.</p></div></a><a class="card" href="apps/water-sort.html" style="color:inherit"><img class="icon" src="assets/icons/water-sort.png" alt="" loading="lazy" width="60" height="60"><div class="card-body"><h3>Water Sort</h3><p class="desc">Pour until every tube holds one colour. No timer and nothing to install.</p></div></a></div></section>
 <section class="sec" id="live"><div class="sec-head"><span class="dot"></span><h2>Available on Google Play</h2><span class="count">21</span></div><div class="grid"><div class="card reveal" data-cat="games">
       <img class="icon" src="assets/icons/gem-blast-match-3.png" alt="Gem Blast Match 3" loading="lazy" width="60" height="60">
       <div class="card-body">
@@ -319,7 +390,7 @@
 <footer class="site-foot"><div class="wrap">
   <a class="brand" href="index.html"><span class="logo-mark">KM</span><span><b>Khalid Mustafa Tech</b></span></a>
   <p>Useful Android apps &mdash; crafted with care.</p>
-  <p><a href="apps/index.html">Web apps</a> &middot; <a href="guides/index.html">How-to guides</a> &middot; <a href="privacy/index.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="credits.html">Open-source credits</a> &middot; <a href="about.html">About</a> &middot; <a href="https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech">Developer on Google Play</a> &middot; <a href="mailto:masterabdullahkhalid@gmail.com">masterabdullahkhalid@gmail.com</a></p>
+  <p><a href="apps/index.html">Web apps</a> &middot; <a href="guides/index.html">How-to guides</a> &middot; <a href="privacy/index.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="credits.html">Open-source credits</a> &middot; <a href="about.html">About</a> &middot; <a href="https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech">Developer on Google Play</a> &middot; <a href="mailto:masterabdullahkhalid@gmail.com">masterabdullahkhalid@gmail.com</a></p>
   <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
 </div></footer>
 <script>

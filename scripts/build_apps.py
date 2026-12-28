@@ -5,12 +5,15 @@ idempotent edit. Run from anywhere:  python scripts/build_apps.py
 """
 import glob, html, json, os, re
 
+from tool_content import CONTENT
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 BASE = 'https://masterabdullahkhalid-oss.github.io/kmtech-apps-site/'
 PLAY = 'https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech'
 MAIL = 'masterabdullahkhalid@gmail.com'
 TODAY, TODAY_TEXT = '2026-12-24', '24 December 2026'
+UPDATED, UPDATED_TEXT = '2026-12-28', '28 December 2026'   # web apps and their privacy policy
 E = html.escape
 
 
@@ -45,31 +48,38 @@ def page(path, title, desc, body, up='../', extra='', schema=None, lang='en'):
 {ld}</head><body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="{up}index.html"><span class="logo-mark">KM</span><span><b>Khalid Mustafa Tech</b></span></a>
-  <nav><a href="{up}index.html">Android apps</a><a href="{up}apps/index.html">Web apps</a><a href="{up}about.html">About</a></nav>
+  <nav><a href="{up}index.html">Android apps</a><a href="{up}apps/index.html">Web apps</a><a href="{up}guides/index.html">Guides</a><a href="{up}about.html">About</a></nav>
 </div></header>
 <main class="wrap">
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-  <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}guides/index.html">How-to guides</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{up}credits.html">Open-source credits</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
+  <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}guides/index.html">How-to guides</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{up}contact.html">Contact</a> &middot; <a href="{up}credits.html">Open-source credits</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
   <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
 </div></footer>
 </body></html>
 ''')
 
 
+def maker(up, h, t, links):
+    return f'<section class="maker"><img src="{up}assets/portrait.webp" alt="The developer behind Khalid Mustafa Tech" width="172" height="172" loading="lazy"><div><h2>{h}</h2><p>{t}</p><p>{links}</p></div></section>'
+
+
 STATUS = '<p class="status" id="status" role="status"></p>'
 
 # slug, name, icon/detail slug, one-line description, body, "good to know" notes
 APPS = [
- ('qr', 'QR Code Maker & Scanner', 'barcode-scanner', 'Make a QR code for a link, Wi-Fi network or phone number, or read one from a photo.', '''
+ ('qr', 'QR Code Maker & Scanner', 'barcode-scanner', 'Make a QR code for a link, Wi-Fi, phone number, email or contact card, or read one from a photo.', '''
 <section class="tool" id="maker"><h2>Make a code</h2>
-<label class="field"><span>What is it for?</span><select id="kind"><option value="text">Link or text</option><option value="wifi">Wi-Fi network</option><option value="phone">Phone number</option></select></label>
+<label class="field"><span>What is it for?</span><select id="kind"><option value="text">Link or text</option><option value="wifi">Wi-Fi network</option><option value="phone">Phone number</option><option value="email">Email</option><option value="contact">Contact card</option></select></label>
 <div id="f-text"><label class="field"><span>Link or text</span><textarea id="qText" style="min-height:90px" placeholder="https://example.com"></textarea></label></div>
 <div id="f-wifi" hidden><div class="row"><label class="field"><span>Network name</span><input id="wName" autocomplete="off"></label><label class="field"><span>Password (blank for an open network)</span><input id="wPass" autocomplete="off"></label></div></div>
 <div id="f-phone" hidden><label class="field"><span>Phone number</span><input id="qPhone" type="tel" placeholder="+92 300 1234567"></label></div>
+<div id="f-email" hidden><div class="row"><label class="field"><span>Email address</span><input id="eTo" type="email" autocomplete="off"></label><label class="field"><span>Subject (optional)</span><input id="eSubject" autocomplete="off"></label></div></div>
+<div id="f-contact" hidden><div class="row"><label class="field"><span>Name</span><input id="cName" autocomplete="off"></label><label class="field"><span>Phone</span><input id="cPhone" type="tel" autocomplete="off"></label></div><div class="row"><label class="field"><span>Email (optional)</span><input id="cMail" type="email" autocomplete="off"></label><label class="field"><span>Company (optional)</span><input id="cOrg" autocomplete="off"></label></div></div>
+<label class="field" style="max-width:180px"><span>Colour</span><input type="color" id="qColor" value="#000000"></label>
 <div class="qr-out" id="qrBox" hidden><canvas id="qr" role="img" aria-label="Your QR code"></canvas></div>
-<div class="actions"><button class="btn" type="button" id="savePng" hidden>Save as PNG</button></div>''' + STATUS + '''</section>
+<div class="actions"><button class="btn" type="button" id="savePng" hidden>Save as PNG</button><button class="btn ghost" type="button" id="saveSvg" hidden>Save as SVG</button></div>''' + STATUS + '''</section>
 <section class="tool"><h2>Read a code</h2>
 <div id="scanTools" hidden><label class="drop" id="scanDrop"><b>Choose a photo of a code</b>or drop it here<input type="file" accept="image/*"></label>
 <div class="actions"><button class="btn ghost" type="button" id="camBtn">Scan with camera</button></div><video id="cam" playsinline muted hidden></video></div>
@@ -134,7 +144,7 @@ APPS = [
 <p><label><input type="checkbox" id="mono">Mono (half the file size)</label></p>
 <div class="actions"><button class="btn" type="button" id="save">Save audio</button><button class="btn ghost" type="button" id="preview">Listen first</button></div><audio id="player" controls hidden></audio></div></section>''',
   ['Audio is saved as WAV, which plays everywhere but is larger than MP3. The Android app saves MP3.', 'Use files you own or have permission to convert.']),
- ('water-sort', 'Water Sort', 'water-sort', 'Pour until every tube holds one colour. No ads and no timer.', '''
+ ('water-sort', 'Water Sort', 'water-sort', 'Pour until every tube holds one colour. No timer and nothing to install.', '''
 <section class="tool"><div class="gamebar"><span id="level"></span><span id="moves"></span></div><div class="board" id="board"></div>''' + STATUS + '''
 <div class="actions" style="justify-content:center"><button class="btn" type="button" id="next" hidden>Next level</button><button class="btn ghost" type="button" id="undo">Undo</button><button class="btn ghost" type="button" id="restart">Restart</button></div>
 <p class="note" style="text-align:center"><label><input type="checkbox" id="letters">Show numbers on colours</label></p></section>''',
@@ -151,12 +161,20 @@ for slug, name, app, desc, body, notes in APPS:
     schema = {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': name, 'description': desc, 'url': f'{BASE}apps/{slug}.html',
               'applicationCategory': 'GameApplication' if slug == 'water-sort' else 'UtilitiesApplication', 'operatingSystem': 'Any',
               'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@type': 'Organization', 'name': 'Khalid Mustafa Tech'}}
-    page(f'apps/{slug}.html', f'{name} – free in your browser', desc, f'''<div class="tool-head"><img src="../assets/icons/{app}.png" alt="" width="68" height="68"><div><h1>{E(name)}</h1><p>{E(desc)}</p></div></div>
+    c = CONTENT[slug]
+    guide = '<section class="about"><h2>How to use it</h2><ol>' + ''.join(f'<li>{E(x)}</li>' for x in c['how']) + '</ol>'
+    for h, paras in c['sections']:
+        guide += f'<h2>{E(h)}</h2>' + ''.join(f'<p>{E(x)}</p>' for x in paras)
+    guide += '<h2>Questions</h2>' + ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in c['faq'])
+    title_of = {a[0]: a[1] for a in APPS}
+    more = ''.join(f'<li><a href="{r}.html">{E(title_of[r])}</a></li>' for r in c['related'])
+    page(f'apps/{slug}.html', c['title'], desc, f'''<div class="tool-head"><img src="../assets/icons/{app}.png" alt="" width="68" height="68"><div><h1>{E(name)}</h1><p>{E(desc)}</p></div></div>
 <noscript><p class="tool">This app needs JavaScript. Turn it on in your browser settings and reload the page.</p></noscript>{body}
-<section class="about"><h2>Good to know</h2><ul>{''.join(f'<li>{E(n)}</li>' for n in notes)}</ul>
-<p>Read the <a href="../privacy/web-apps.html">web apps privacy policy</a>.</p></section>
+{guide}<h2>Good to know</h2><ul>{''.join(f'<li>{E(n)}</li>' for n in notes)}</ul>
+<p>Read the <a href="../privacy/web-apps.html">web apps privacy policy</a>. Something not working? <a href="../contact.html">Tell us</a>.</p>
+<h2>More free tools</h2><ul>{more}<li><a href="index.html">All web apps</a></li></ul></section>
 <section class="tool"><h2>{E(names[app])}</h2><p class="note" style="margin:0 0 14px">The Android version, {where}.</p><a class="btn ghost" href="../detail/{app}.html">See the Android app</a></section>
-<script src="common.js?v=1"></script><script src="{slug}.js?v={2 if slug == 'voice-reader' else 1}"></script>''', extra='<link rel="stylesheet" href="apps.css?v=1">', schema=schema)
+<script src="common.js?v=1"></script><script src="{slug}.js?v={2 if slug in ('voice-reader', 'qr', 'image-to-pdf') else 1}"></script>''', extra='<link rel="stylesheet" href="apps.css?v=2">', schema=schema)
 
 
 def cards(prefix):
@@ -164,7 +182,20 @@ def cards(prefix):
 
 
 page('apps/index.html', 'Free web apps – Khalid Mustafa Tech', 'Free browser apps: QR codes, image to PDF, voice reader, notes, ledger, screen recorder and more. No installation or account.',
-     f'<section class="hero"><h1>Free web apps</h1><p>Open one and start. There is nothing to install and no account to make, and your files stay on your device.</p></section><section class="sec"><div class="grid">{cards("")}</div></section>')
+     f'<section class="hero"><h1>Free web apps</h1><p>Open one and start. There is nothing to install and no account to make, and your files stay on your device.</p></section><section class="sec"><div class="grid">{cards("")}</div></section>'
+     '<section class="policy"><h2>Why use tools that run in the browser?</h2><p>Many free websites ask you to upload a photo or a video, change it on their computer and send it back. You then have to trust them with the file. The tools here work the other way round: the page comes to you, and your own phone or computer does the work. That is also why there is no queue and no account.</p>'
+     '<p>The other side of this is that your device sets the limits. A very long video or hundreds of photos can be too much for an old phone, and notes or ledger entries stay in the one browser where you typed them. Each tool explains its limits on its own page and offers a backup where that matters.</p>'
+     '<h2>Which tool do you need?</h2><ul><li>Send a form or homework as one file: <a href="image-to-pdf.html">Image to PDF</a>.</li><li>Let guests join your Wi-Fi: <a href="qr.html">QR Code Maker</a>, with a <a href="../guides/wifi-qr-code.html">step by step guide</a>.</li><li>Remember who owes you money: <a href="ledger.html">Ledger</a>.</li><li>Show somebody how a program works: <a href="screen-recorder.html">Screen Recorder</a>.</li><li>Get the sound from a video you made: <a href="video-to-audio.html">Video to Audio</a>.</li><li>Listen instead of reading: <a href="voice-reader.html">Voice Reader</a>.</li></ul>'
+     '</section>'
+     + maker('../', 'Who makes them', 'Khalid Mustafa Tech is one independent developer who also makes Android apps. Write if a tool does not work or you miss one.', '<a href="../about.html">About</a> &middot; <a href="../contact.html">Contact</a>'))
+
+page('contact.html', 'Contact – Khalid Mustafa Tech', 'How to reach Khalid Mustafa Tech about an app, a web tool, privacy or copyright.', f'''<article class="policy"><h1>Contact</h1>
+<p>Write to <a href="mailto:{MAIL}">{MAIL}</a>. English and Urdu are both fine.</p>
+<h2>If something does not work</h2><p>Tell us the name of the app or web tool, your phone or computer, the browser or app version, and what you did just before the problem. A screenshot helps. Please do not send passwords or private files.</p>
+<h2>Privacy and deleting your data</h2><p>The <a href="privacy/index.html">privacy page</a> lists the policy for every app, with a link to delete your data where an app has one. The web tools keep their data in your own browser, so clearing the site’s data removes it.</p>
+<h2>Copyright</h2><p>If you believe a page or an app uses your work without permission, send the address of the page, a description of your work and how to reach you.</p>
+<h2>Suggestions</h2><p>Tell us which small job you do again and again. We prefer small tools that do one job well.</p></article>
+{maker('', 'Who you are writing to', 'I am the independent developer behind these apps and web tools.', '<a href="about.html">About Khalid Mustafa Tech</a>')}''', up='')
 
 # ---- terms, web app privacy, privacy hub ----
 page('terms.html', 'Terms of Use – Khalid Mustafa Tech', 'Terms for the Khalid Mustafa Tech website, web apps and Android apps.', f'''<article class="policy"><h1>Terms of Use</h1><p>Effective date: {TODAY_TEXT}</p>
@@ -176,12 +207,15 @@ page('terms.html', 'Terms of Use – Khalid Mustafa Tech', 'Terms for the Khalid
 <h2>Names and trademarks</h2><p>TikTok, Facebook, Instagram, WhatsApp, X, Reddit, Pinterest, Snapchat, Threads, Likee and other names belong to their owners. Our apps are independent and are not endorsed by them.</p>
 <h2>Contact</h2><p>Email <a href="mailto:{MAIL}">{MAIL}</a>.</p></article>''', up='')
 
-page('privacy/web-apps.html', 'Privacy Policy – Web apps', 'How the Khalid Mustafa Tech browser apps handle your data.', f'''<article class="policy"><h1>Web Apps Privacy Policy</h1><p>Developer: Khalid Mustafa Tech<br>Effective date: {TODAY_TEXT}</p>
+page('privacy/web-apps.html', 'Privacy Policy – Web apps', 'How the Khalid Mustafa Tech browser apps handle your data.', f'''<article class="policy"><h1>Web Apps Privacy Policy</h1><p>Developer: Khalid Mustafa Tech<br>Effective date: {UPDATED_TEXT}</p>
 <p>This policy covers the apps that run in your browser under <a href="../apps/index.html">Web apps</a>. The Android apps have <a href="index.html">their own policies</a>.</p>
 <h2>What stays on your device</h2><p>Pictures, videos, recordings, codes, notes and ledger entries are processed by your browser. We have no server that receives them. Notes, ledger entries, game progress and a few settings are kept in your browser’s local storage until you delete them or clear the site’s data. They are not encrypted.</p>
 <h2>Camera, microphone and screen</h2><p>The QR scanner and screen recorder ask your browser for access only when you press their buttons. Recordings and camera pictures are not uploaded.</p>
 <h2>Services that receive data</h2><ul><li><strong>GitHub Pages</strong> hosts this site and receives ordinary request details such as your IP address. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>.</li><li><strong>Google Fonts</strong> supplies the typefaces and receives your IP address and browser details. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</li><li><strong>Your browser’s voices.</strong> If you choose an online voice in Voice Reader, the browser maker receives the text being read.</li><li><strong>WhatsApp</strong> receives the number and message when you open a Direct Chat link.</li></ul>
-<h2>Ads and tracking</h2><p>The web apps contain no advertising or analytics code.</p>
+<h2>Ads and tracking</h2><p>The web apps contain no analytics code, and today they show no ads.</p>
+<p>The tools are free, and we may add ads from Google AdSense to pay for them. We will change this policy and its date before we do. Ads would then work like this:</p>
+<ul><li>Google and other third-party vendors use cookies to show ads based on your earlier visits to this website and other websites.</li><li>Google and its partners may read or place cookies in your browser, or use web beacons, your IP address and other identifiers, to show and measure ads.</li><li>You can turn off personalised ads in <a href="https://myadcenter.google.com/">Google’s ad settings</a>, and those of other vendors at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</li><li>Visitors in the European Economic Area, the United Kingdom and Switzerland would be asked for consent first.</li><li>Your pictures, videos, notes and ledger entries would still stay on your device and would not be given to advertisers.</li></ul>
+<p>Google explains how it uses this information in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.</p>
 <h2>Children</h2><p>The web apps are not directed to children under 13, and we do not knowingly collect their information.</p>
 <h2>Changes and contact</h2><p>We will post changes here with a new date. Questions: <a href="mailto:{MAIL}">{MAIL}</a>.</p></article>''')
 
@@ -349,7 +383,9 @@ page('credits.html', 'Open-source credits – Khalid Mustafa Tech', 'The open-so
 
 # ---- sitemap ----
 sm = read('sitemap.xml')
-for p in ['apps/'] + [f'apps/{a[0]}.html' for a in APPS] + ['terms.html', 'credits.html', 'privacy/', 'privacy/web-apps.html', 'guides/'] + [f'guides/{g[0]}{x}.html' for g in GUIDES for x in ('', '-urdu')]:
+for p in ['apps/'] + [f'apps/{a[0]}.html' for a in APPS] + ['terms.html', 'contact.html', 'credits.html', 'privacy/', 'privacy/web-apps.html', 'guides/'] + [f'guides/{g[0]}{x}.html' for g in GUIDES for x in ('', '-urdu')]:
     if f'<loc>{BASE}{p}</loc>' not in sm:
         sm = sm.replace('</urlset>', f'  <url><loc>{BASE}{p}</loc><lastmod>{TODAY}</lastmod><priority>0.8</priority></url>\n</urlset>')
+for p in ['apps/', 'contact.html', 'privacy/web-apps.html'] + [f'apps/{a[0]}.html' for a in APPS]:
+    sm = re.sub(rf'(<loc>{re.escape(BASE + p)}</loc><lastmod>)[^<]+', rf'\g<1>{UPDATED}', sm)
 write('sitemap.xml', sm)

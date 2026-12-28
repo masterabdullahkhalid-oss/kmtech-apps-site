@@ -1,11 +1,11 @@
 'use strict';
-let pages = [];   // {url, img}
+let pages = [];   // {url, img, turn}, turn counts quarter turns to the right
 
 function render() {
   const list = $('list'); list.textContent = '';
   pages.forEach((p, i) => {
     const li = document.createElement('li'), img = new Image(), bar = document.createElement('div');
-    img.src = p.url; img.alt = 'Page ' + (i + 1);
+    img.src = p.url; img.alt = 'Page ' + (i + 1); if (p.turn) img.style.transform = `rotate(${p.turn * 90}deg)`;
     const btn = (label, text, off, fn) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'mini'; b.textContent = text; b.ariaLabel = label + ' page ' + (i + 1); b.disabled = off; b.onclick = fn;
@@ -14,6 +14,7 @@ function render() {
     const move = d => () => { [pages[i], pages[i + d]] = [pages[i + d], pages[i]]; render(); };
     btn('Move earlier', '←', i === 0, move(-1));
     btn('Move later', '→', i === pages.length - 1, move(1));
+    btn('Turn', '↻', false, () => { p.turn = (p.turn + 1) % 4; render(); list.children[i].querySelectorAll('button')[2].focus(); });
     btn('Remove', '✕', false, () => { URL.revokeObjectURL(p.url); pages.splice(i, 1); render(); });
     li.append(img, bar); list.append(li);
   });
@@ -25,17 +26,18 @@ dropZone($('drop'), async files => {
   for (const f of files) {
     const url = URL.createObjectURL(f), img = new Image();
     img.src = url;
-    try { await img.decode(); pages.push({ url, img }); } catch { URL.revokeObjectURL(url); bad++; }
+    try { await img.decode(); pages.push({ url, img, turn: 0 }); } catch { URL.revokeObjectURL(url); bad++; }
   }
   render();
   setStatus(bad ? `${bad} file(s) could not be opened as pictures. Use JPG, PNG or WebP.` : `${pages.length} page(s) ready.`, bad ? 'err' : '');
 });
 
-function toJpeg(img, quality) {
+function toJpeg({ img, turn }, quality) {
   const k = Math.min(1, 3000 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
-  c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+  const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+  c.width = turn % 2 ? h : w; c.height = turn % 2 ? w : h;
   const g = c.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.translate(c.width / 2, c.height / 2); g.rotate(turn * Math.PI / 2); g.drawImage(img, -w / 2, -h / 2, w, h);
   return new Promise((ok, no) => c.toBlob(async b => b ? ok({ w: c.width, h: c.height, data: new Uint8Array(await b.arrayBuffer()) }) : no(new Error('encode')), 'image/jpeg', quality));
 }
 
@@ -54,7 +56,7 @@ async function buildPdf(items, size, margin, quality, progress) {
   obj(2, `<< /Type /Pages /Count ${items.length} /Kids [${items.map((_, i) => 3 + i * 3 + ' 0 R').join(' ')}] >>`);
   for (let i = 0; i < items.length; i++) {
     progress(i + 1);
-    const j = await toJpeg(items[i].img, quality), id = 3 + i * 3;
+    const j = await toJpeg(items[i], quality), id = 3 + i * 3;
     let W, H;
     if (size === 'fit') { const k = Math.min(1, 1190 / Math.max(j.w, j.h)); W = j.w * k + margin * 2; H = j.h * k + margin * 2; }
     else { [W, H] = size === 'letter' ? [612, 792] : [595.28, 841.89]; if (j.w > j.h) [W, H] = [H, W]; }

@@ -126,27 +126,48 @@ const FORMS = {
     const esc = s => s.replace(/([\\;,":])/g, '\\$1'), pass = $('wPass').value;
     return $('wName').value ? `WIFI:T:${pass ? 'WPA' : 'nopass'};S:${esc($('wName').value)};${pass ? `P:${esc(pass)};` : ''};` : '';
   },
-  phone: () => $('qPhone').value.trim() ? 'tel:' + $('qPhone').value.replace(/[^\d+]/g, '') : ''
+  phone: () => $('qPhone').value.trim() ? 'tel:' + $('qPhone').value.replace(/[^\d+]/g, '') : '',
+  email: () => {
+    const to = $('eTo').value.trim(), subject = $('eSubject').value.trim();
+    return to ? 'mailto:' + to + (subject ? '?subject=' + encodeURIComponent(subject) : '') : '';
+  },
+  contact: () => {
+    const esc = s => s.trim().replace(/([\\;,])/g, '\\$1'), name = esc($('cName').value);
+    if (!name) return '';
+    const line = (key, v) => v ? key + ':' + v + '\n' : '';
+    return `BEGIN:VCARD\nVERSION:3.0\nN:${name};;;;\nFN:${name}\n${line('TEL', $('cPhone').value.replace(/[^\d+]/g, ''))}${line('EMAIL', esc($('cMail').value))}${line('ORG', esc($('cOrg').value))}END:VCARD`;
+  }
 };
-let current = '';
+let current = '', grid = null;
+
+// Contrast with white, from 1 to 21. Below 4 many phones fail to read the code.
+function contrast(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => { const c = parseInt(hex.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
+}
 
 function draw() {
   const kind = $('kind').value;
   for (const k in FORMS) $('f-' + k).hidden = k !== kind;
   current = FORMS[kind]();
-  $('qrBox').hidden = $('savePng').hidden = !current;
+  $('qrBox').hidden = $('savePng').hidden = $('saveSvg').hidden = !current;
   setStatus('');
   if (!current) return;
   try {
-    const m = QR.encode(current), scale = Math.max(4, Math.ceil(1000 / (m.length + 8))), c = $('qr'), size = (m.length + 8) * scale;
+    const m = grid = QR.encode(current), scale = Math.max(4, Math.ceil(1000 / (m.length + 8))), c = $('qr'), size = (m.length + 8) * scale;
     c.width = c.height = size;
     const g = c.getContext('2d');
-    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+    g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = $('qColor').value;
     m.forEach((r, y) => r.forEach((on, x) => on && g.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale)));
-  } catch (e) { $('qrBox').hidden = $('savePng').hidden = true; setStatus(e.message, 'err'); }
+    if (contrast($('qColor').value) < 4) setStatus('This colour is light, so some phones may not read the code. A darker one is safer.', 'err');
+  } catch (e) { $('qrBox').hidden = $('savePng').hidden = $('saveSvg').hidden = true; setStatus(e.message, 'err'); }
 }
 $('maker').addEventListener('input', draw);
 $('savePng').onclick = () => $('qr').toBlob(b => saveBlob(b, 'qr-code.png'));
+$('saveSvg').onclick = () => {
+  const n = grid.length + 8, path = grid.map((r, y) => r.map((on, x) => on ? `M${x + 4} ${y + 4}h1v1h-1z` : '').join('')).join('');
+  saveBlob(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path fill="${$('qColor').value}" d="${path}"/></svg>`], { type: 'image/svg+xml' }), 'qr-code.svg');
+};
 
 // Scanner uses the browser's own detector, so images and camera frames stay on the device.
 let detector = null, stream = null;

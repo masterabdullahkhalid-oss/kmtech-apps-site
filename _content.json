@@ -172,9 +172,9 @@
   ]
  },
  "vidgrab": {
-  "tagline": "Download TikTok videos — no watermark, full HD",
-  "short": "Save TikTok videos without watermark, fast.",
-  "pitch": "Keep the TikToks you love. Paste a link and save any public video in crisp HD without the watermark — fast, simple and free.",
+  "tagline": "Save public TikTok videos from a link",
+  "short": "Paste or share a link and keep the video or its sound.",
+  "pitch": "Copy a link in TikTok, paste it in VidGrab and keep the video on your phone to watch offline. It works for public videos.",
   "features": [
    "No watermark, full HD",
    "One-tap paste & download",

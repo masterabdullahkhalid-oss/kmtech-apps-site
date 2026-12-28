@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://masterabdullahkhalid-oss.github.io/kmtech-apps-site/'
 PLAY = 'https://play.google.com/store/apps/details?id=com.kmtech.vidgrab'
+WEB = 'https://masterabdullahkhalid-oss.github.io/vidgrab/'
+WEB_LABEL = {'en': 'Use in browser', 'id': 'Pakai di browser', 'pt': 'Usar no navegador', 'es': 'Usar en el navegador', 'ar': 'استخدمه في المتصفح', 'hi': 'ब्राउज़र में इस्तेमाल करें', 'fil': 'Gamitin sa browser'}
 DEV = 'https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech'
 MAIL = 'masterabdullahkhalid@gmail.com'
 NAME = 'VidGrab – Video Downloader'
@@ -190,7 +192,7 @@ def build(c, more):
     <div>
       <h1>{e(t['h1'])}</h1>
       <p class="tagline">{e(t['tagline'])}</p>
-      <div class="card-actions">{install}<a class="btn ghost" href="../privacy/vidgrab.html" hreflang="en">{e(t['privacy'])}</a></div>
+      <div class="card-actions">{install}<a class="btn ghost" href="{WEB}{'' if c == 'en' else c + '/'}">{e(WEB_LABEL[c])}</a><a class="btn ghost" href="../privacy/vidgrab.html" hreflang="en">{e(t['privacy'])}</a></div>
     </div>
   </div>
   <p class="pitch">{e(t['intro'])}</p>

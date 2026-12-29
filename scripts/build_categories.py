@@ -164,6 +164,7 @@ def build():
   <a class="brand" href="../index.html"><span class="logo-mark">KM</span><span><b>Khalid Mustafa Tech</b></span></a>
   <p>Useful Android apps &mdash; crafted with care.</p>
   <p><a href="https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech">Developer on Google Play</a> &middot; <a href="mailto:masterabdullahkhalid@gmail.com">masterabdullahkhalid@gmail.com</a></p>
+  <p class="social"><a class="so-yt" href="https://www.youtube.com/@KhalidMustafaTech" target="_blank" rel="me noopener">YouTube</a><a class="so-tt" href="https://www.tiktok.com/@khalidmustafatech" target="_blank" rel="me noopener">TikTok</a><a class="so-ig" href="https://www.instagram.com/khalidmustafatech/" target="_blank" rel="me noopener">Instagram</a><a class="so-pin" href="https://www.pinterest.com/masterabdullahkhalid/" target="_blank" rel="me noopener">Pinterest</a></p>
   <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
 </div></footer>
 <script>document.addEventListener('DOMContentLoaded',function(){{var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)){{els.forEach(function(e){{e.classList.add('in')}});return;}}var io=new IntersectionObserver(function(en){{en.forEach(function(e){{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}})}},{{threshold:.1}});els.forEach(function(e,i){{e.style.transitionDelay=(Math.min(i,8)*55)+'ms';io.observe(e);}});}});</script>

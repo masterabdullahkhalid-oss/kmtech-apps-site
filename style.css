@@ -159,3 +159,15 @@ html.js .reveal.in{opacity:1;transform:none}
 .app-shots{scrollbar-color:#3a4560 transparent;scrollbar-width:thin;display:flex;gap:14px;overflow-x:auto;padding:4px 0 12px;scroll-snap-type:x proximity}
 .app-shots img{flex:0 0 auto;width:220px;height:auto;border-radius:14px;border:1px solid var(--border);scroll-snap-align:start}
 .policy a.btn{color:#fff;text-decoration:none}
+/* social accounts: footer row and the card on About and Contact */
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.site-foot p.social{margin:16px 0}
+.maker .social{justify-content:flex-start}
+.social a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--border-strong);border-radius:999px;color:var(--text);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .2s,background .2s}
+.social a:hover,.social a:focus-visible{border-color:var(--so);background:rgba(255,255,255,.06)}
+.social a::before{content:"";width:18px;height:18px;flex:none;background:var(--so);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.so-yt{--so:#ff4d4d;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M5 4.5h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zM9.8 8.3v7.4l6.2-3.7z'/%3E%3C/svg%3E")}
+.so-tt{--so:#25f4ee;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.5 2h3.6c.3 2.6 1.9 4.3 4.4 4.6v3.6c-1.6 0-3.1-.5-4.4-1.4v6.7A6.5 6.5 0 1 1 9.6 9v3.8a2.8 2.8 0 1 0 2.9 2.7z'/%3E%3C/svg%3E")}
+.so-ig{--so:#f472b6;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Crect x='2.5' y='2.5' width='19' height='19' rx='5.5'/%3E%3Ccircle cx='12' cy='12' r='4.4'/%3E%3Ccircle cx='17.4' cy='6.6' r='.6' fill='%23000'/%3E%3C/svg%3E")}
+.so-pin{--so:#ff5a6e;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M8.6 21.5 12 9M7 14.2C3.2 9.4 6.6 3 12.4 3c4 0 6.8 2.7 6.8 6.2 0 4.2-2.5 7.3-5.6 7.3-1.7 0-2.8-.9-3-2.3'/%3E%3C/svg%3E")}
+@media (max-width:560px){.site-foot p.social,.maker p.social{display:grid;grid-template-columns:repeat(2,minmax(0,150px));justify-content:center}.social a{justify-content:center;padding:0 10px}}

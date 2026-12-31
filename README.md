@@ -25,6 +25,7 @@ All idempotent — safe to re-run; they only add what's missing.
 python scripts/build_seo.py          # sitemap + OG/meta + SoftwareApplication + FAQ schema
 python scripts/build_categories.py   # best/ category pages + link them from the home page
 python scripts/build_internal.py     # breadcrumbs (+schema), related-apps linking, sitemap
+python scripts/refresh.py          # always last: live apps, titles, install source tags, full sitemap
 ```
 After adding a new app: create its `detail/<slug>.html` + `privacy/<slug>.html`, add its card to
 `index.html`, add its entry to `_content.json`, then run the three scripts above and commit.

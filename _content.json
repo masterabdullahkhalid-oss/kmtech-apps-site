@@ -142,13 +142,13 @@
   ]
  },
  "keyloom-keyboard": {
-  "tagline": "A private keyboard that types the way you think",
-  "short": "Multilingual keyboard with themes & smart typing.",
-  "pitch": "Type faster and safer. Keyloom is a private, multilingual keyboard with smart suggestions and beautiful themes — your words stay yours.",
+  "tagline": "One keyboard for English, Urdu, Arabic, Hindi and more",
+  "short": "Android keyboard with Urdu and Arabic, themes, gesture typing and suggestions.",
+  "pitch": "Keyloom is an Android keyboard for people who write in more than one language. It has English, Urdu, Arabic, Hindi and other languages, right-to-left typing, themes, gesture typing, emoji and suggestions.",
   "features": [
-   "Multilingual smart typing",
-   "Beautiful customizable themes",
-   "Privacy-first — no spying on your keystrokes"
+   "English, Urdu, Arabic, Hindi and more",
+   "Right-to-left typing for Urdu and Arabic",
+   "Themes, gesture typing and emoji"
   ]
  },
  "voice-reader-ai": {
@@ -309,6 +309,17 @@
    "Colorful match-3 gem blasting",
    "Explosive combos & power-ups",
    "Hundreds of levels of fun"
+  ]
+ },
+ "km-status-saver": {
+  "tagline": "Statuses, video clips, audio and direct chat in one app",
+  "short": "Save statuses, split videos and open direct chats without saving contacts.",
+  "pitch": "KM Status Saver keeps the photo and video statuses you have already viewed, splits long videos into clips, takes the audio out of a video and opens a chat without saving the number.",
+  "features": [
+   "Save viewed photo and video statuses",
+   "Split long videos into clips",
+   "Extract audio from your videos",
+   "Open a chat without adding a contact"
   ]
  }
 }

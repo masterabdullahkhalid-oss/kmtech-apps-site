@@ -12,6 +12,8 @@ LINKS = [
     ("ig", "Instagram", "https://www.instagram.com/khalidmustafatech/"),
     ("fb", "Facebook", "https://www.facebook.com/profile.php?id=61598402515198"),
     ("pin", "Pinterest", "https://www.pinterest.com/masterabdullahkhalid/"),
+    ("th", "Threads", "https://www.threads.com/@khalidmustafatech"),
+    ("gh", "GitHub", "https://github.com/masterabdullahkhalid-oss"),
 ]
 PLAY = "https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech"
 COPY = "  <p>&copy; 2026 Khalid Mustafa Tech."
@@ -36,7 +38,7 @@ def update(path):
     text = SAME_AS.sub(lambda m: NEW_SAME_AS, text)
     lang = path.stem if path.parent.name == "vidgrab" and path.stem in ("ar", "es", "hi", "id", "pt") else ""
     text = MENU.sub(lambda m: f'{m[1]}href="{ALL_APPS.replace("apps/", lang + "/apps/") if lang else ALL_APPS}"', text)
-    text = re.sub(r"style\.css\?v=8\b", "style.css?v=9", text)
+    text = re.sub(r"style\.css\?v=9\b", "style.css?v=10", text)
     out = text.replace("\n", "\r\n") if crlf else text
     if out != raw:
         path.write_bytes(out.encode("utf-8"))

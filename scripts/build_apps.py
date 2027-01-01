@@ -44,7 +44,7 @@ def page(path, title, desc, body, up='../', extra='', schema=None, lang='en'):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="{up}style.css?v=9">{extra}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="{up}style.css?v=10">{extra}
 {ld}</head><body>
 <header class="site-head"><div class="wrap">
   <a class="brand" href="{up}index.html"><span class="logo-mark">KM</span><span><b>Khalid Mustafa Tech</b></span></a>
@@ -55,7 +55,7 @@ def page(path, title, desc, body, up='../', extra='', schema=None, lang='en'):
 </main>
 <footer class="site-foot"><div class="wrap">
   <p><a href="{up}apps/index.html">Web apps</a> &middot; <a href="{up}guides/index.html">How-to guides</a> &middot; <a href="{up}privacy/index.html">Privacy</a> &middot; <a href="{up}terms.html">Terms</a> &middot; <a href="{up}contact.html">Contact</a> &middot; <a href="{up}credits.html">Open-source credits</a> &middot; <a href="{PLAY}">Google Play</a> &middot; <a href="mailto:{MAIL}">{MAIL}</a></p>
-  <p class="social"><a class="so-yt" href="https://www.youtube.com/@KhalidMustafaTech" target="_blank" rel="me noopener">YouTube</a><a class="so-tt" href="https://www.tiktok.com/@khalidmustafatech" target="_blank" rel="me noopener">TikTok</a><a class="so-ig" href="https://www.instagram.com/khalidmustafatech/" target="_blank" rel="me noopener">Instagram</a><a class="so-fb" href="https://www.facebook.com/profile.php?id=61598402515198" target="_blank" rel="me noopener">Facebook</a><a class="so-pin" href="https://www.pinterest.com/masterabdullahkhalid/" target="_blank" rel="me noopener">Pinterest</a></p>
+  <p class="social"><a class="so-yt" href="https://www.youtube.com/@KhalidMustafaTech" target="_blank" rel="me noopener">YouTube</a><a class="so-tt" href="https://www.tiktok.com/@khalidmustafatech" target="_blank" rel="me noopener">TikTok</a><a class="so-ig" href="https://www.instagram.com/khalidmustafatech/" target="_blank" rel="me noopener">Instagram</a><a class="so-fb" href="https://www.facebook.com/profile.php?id=61598402515198" target="_blank" rel="me noopener">Facebook</a><a class="so-pin" href="https://www.pinterest.com/masterabdullahkhalid/" target="_blank" rel="me noopener">Pinterest</a><a class="so-th" href="https://www.threads.com/@khalidmustafatech" target="_blank" rel="me noopener">Threads</a><a class="so-gh" href="https://github.com/masterabdullahkhalid-oss" target="_blank" rel="me noopener">GitHub</a></p>
   <p>&copy; 2026 Khalid Mustafa Tech. All trademarks belong to their respective owners.</p>
 </div></footer>
 </body></html>
@@ -298,7 +298,7 @@ write('index.html', s)
 for f in glob.glob('*.html') + glob.glob('detail/*.html') + glob.glob('best/*.html') + glob.glob('privacy/*.html'):
     s = read(f)
     t = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', fix_schema, s, flags=re.S) if '&amp;' in s or f == 'index.html' else s
-    t = t.replace('&amp;amp;', '&amp;').replace('style.css?v=6', 'style.css?v=9')
+    t = t.replace('&amp;amp;', '&amp;').replace('style.css?v=6', 'style.css?v=10')
     write(f, t)
 
 css = read('style.css')

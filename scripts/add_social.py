@@ -10,6 +10,7 @@ LINKS = [
     ("yt", "YouTube", "https://www.youtube.com/@KhalidMustafaTech"),
     ("tt", "TikTok", "https://www.tiktok.com/@khalidmustafatech"),
     ("ig", "Instagram", "https://www.instagram.com/khalidmustafatech/"),
+    ("fb", "Facebook", "https://www.facebook.com/profile.php?id=61598402515198"),
     ("pin", "Pinterest", "https://www.pinterest.com/masterabdullahkhalid/"),
 ]
 PLAY = "https://play.google.com/store/apps/developer?id=Khalid+Mustafa+Tech"
@@ -22,13 +23,20 @@ SAME_AS = re.compile(r'"sameAs": \["' + re.escape(PLAY) + r'"[^\]]*\]')
 NEW_SAME_AS = '"sameAs": [' + ", ".join(f'"{u}"' for u in [PLAY] + [l[2] for l in LINKS]) + "]"
 
 
+# "Apps" in the menu leads to the page with all apps; the logo still leads to this site's own start page.
+ALL_APPS = "https://vidgrabweb.com/apps/"
+MENU = re.compile(r'(<nav(?: lang="en")?>\s*<a )href="(?:\.\./)*index\.html"')
+
+
 def update(path):
     raw = path.read_bytes().decode("utf-8")
     crlf = "\r\n" in raw
     text = OLD_ROW.sub("", raw.replace("\r\n", "\n"))
     text = text.replace(COPY, ROW + COPY)
     text = SAME_AS.sub(lambda m: NEW_SAME_AS, text)
-    text = re.sub(r"style\.css\?v=7\b", "style.css?v=8", text)
+    lang = path.stem if path.parent.name == "vidgrab" and path.stem in ("ar", "es", "hi", "id", "pt") else ""
+    text = MENU.sub(lambda m: f'{m[1]}href="{ALL_APPS.replace("apps/", lang + "/apps/") if lang else ALL_APPS}"', text)
+    text = re.sub(r"style\.css\?v=8\b", "style.css?v=9", text)
     out = text.replace("\n", "\r\n") if crlf else text
     if out != raw:
         path.write_bytes(out.encode("utf-8"))
